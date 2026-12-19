@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeni il testi — Məmmədova Günel müəllim</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f8ff; margin: 0; padding: 16px; color: #1f2937; }
+    .box { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #0f766e; }
+    .sub { margin: 0 0 18px; color: #4b5563; font-size: 14px; }
+    input[type="text"] { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; margin-bottom: 16px; }
+    .q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .q p { margin: 0 0 8px; font-weight: bold; }
+    label { display: block; padding: 6px 0; cursor: pointer; }
+    button { background: #0f766e; color: #fff; border: 0; padding: 12px 20px; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 8px; }
+    button.sec { background: #334155; margin-left: 8px; }
+    #cert { display: none; margin-top: 22px; border: 4px double #0f766e; border-radius: 14px; padding: 24px; text-align: center; background: #fffdf5; }
+    .sig { margin-top: 20px; font-weight: bold; color: #0f766e; }
+    @media print { .no-print { display: none; } body { background: #fff; padding: 0; } .box { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="no-print">
+      <h1>🎄 Yeni il mini-testi</h1>
+      <p class="sub">Məktəbəqədər uşaqlar üçün 10 sual • Müəllim: <strong>Məmmədova Günel müəllim</strong></p>
+      <label for="childName"><strong>Uşağın adı və soyadı:</strong></label>
+      <input id="childName" type="text" placeholder="Məsələn: Taleh" />
+      <div id="quiz"></div>
+      <button onclick="finishQuiz()">Nəticəni gör və sertifikat al</button>
+    </div>
+
+    <div id="cert">
+      <h2>🌟 Təşəkkür sertifikatı</h2>
+      <p>Bu sertifikat</p>
+      <h3 id="certName" style="font-size:26px; margin:8px 0; color:#b45309;"></h3>
+      <p>Yeni il mini-testində iştirak etdiyinə görə verilir.</p>
+      <p id="certScore" style="font-weight:bold;"></p>
+      <p id="certDate" style="color:#4b5563; font-size:14px;"></p>
+      <div class="sig">Məmmədova Günel müəllim</div>
+      <div class="no-print" style="margin-top:16px;">
+        <button onclick="window.print()">Çap et / PDF saxla</button>
+        <button class="sec" onclick="resetQuiz()">Yenidən başla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "1. Yeni il ağacının ən məşhur adı nədir?", opts: ["Yolka / Küknar ağacı", "Alma ağacı", "Kaktus"], ans: 0 },
+      { q: "2. Qışda göydən yağan ağ, yumşaq şey nədir?", opts: ["Yarpaq", "Qar", "Quş"], ans: 1 },
+      { q: "3. Qardan düzəldilən fiqur necə adlanır?", opts: ["Qar adamı", "Ayı", "Balıq"], ans: 0 },
+      { q: "4. Yeni il gecəsi uşaqlara hədiyyə gətirən kimdir?", opts: ["Şaxta baba", "Həkim", "Sürücü"], ans: 0 },
+      { q: "5. Yolkanın başında adətən nə parlayır?", opts: ["Çəkmə", "Ulduz", "Qaşıq"], ans: 1 },
+      { q: "6. Yeni il vaxtı saat neçədə bayram başlayır?", opts: ["12-də", "5-də", "2-də"], ans: 0 },
+      { q: "7. Qar dənəciyinin rəngi adətən nə olur?", opts: ["Ağ", "Qara", "Yaşıl"], ans: 0 },
+      { q: "8. Aşağıdakılardan hansı bayram bəzəyidir?", opts: ["Oyuncaq şar", "Diş fırçası", "Süpürgə"], ans: 0 },
+      { q: "9. Yeni ildə bir-birimizə nə deyirik?", opts: ["Sağ ol", "Yeni iliniz mübarək!", "Yat, vaxtdır"], ans: 1 },
+      { q: "10. Şaxta babanın kisəsində adətən nə olar?", opts: ["Hədiyyələr", "Daşlar", "Yarpaqlar"], ans: 0 }
+    ];
+
+    const quizEl = document.getElementById("quiz");
+    questions.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "q";
+      div.innerHTML = `<p>${item.q}</p>` + item.opts.map((opt, idx) =>
+        `<label><input type="radio" name="q${i}" value="${idx}"> ${opt}</label>`
+      ).join("");
+      quizEl.appendChild(div);
+    });
+
+    function finishQuiz() {
+      const name = document.getElementById("childName").value.trim() || "Balaca iştirakçı";
+      let score = 0;
+      questions.forEach((item, i) => {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        if (sel && Number(sel.value) === item.ans) score++;
+      });
+      document.getElementById("certName").textContent = name;
+      document.getElementById("certScore").textContent = `Nəticə: ${score} / 10 doğru cavab`;
+      document.getElementById("certDate").textContent = `Tarix: ${new Date().toLocaleDateString("az-AZ")}`;
+      document.getElementById("cert").style.display = "block";
+      document.getElementById("cert").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.getElementById("childName").value = "";
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById("cert").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
